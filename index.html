@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sami Search</title>
+<style>
+body { text-align:center; font-family:sans-serif; padding-top:100px; background:white; }
+h1 { font-size:50px; }
+h1 span { color:#4285F4; }
+h1 b { color:#EA4335; }
+input { width:85%; max-width:500px; padding:15px; border-radius:25px; border:1px solid #ddd; font-size:16px; outline:none; }
+button { margin-top:20px; padding:12px 25px; border:none; border-radius:20px; background:#4285F4; color:white; font-size:16px; }
+p { color:grey; margin-top:30px; }
+</style>
+</head>
+<body>
+<h1><span>S</span>a<b>m</b>i Search</h1>
+<input id="q" placeholder="Search anything...">
+<br>
+<button onclick="search()">Search</button>
+<button onclick="lucky()">I'm Feeling Lucky</button>
+<p>Made by Samiullah - Haripur, Pakistan</p>
+
+<script>
+function search(){
+  let q = document.getElementById('q').value;
+  if(q==""){ alert("Pehle kuch likho!"); return; }
+  window.location.href = "https://www.google.com/search?q=" + q;
+}
+function lucky(){
+  let q = document.getElementById('q').value;
+  window.location.href = "https://www.google.com/search?q=" + q + "&btnI=1";
+}
+</script>
+</body>
+</html>
