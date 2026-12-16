@@ -2,35 +2,59 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sami Search</title>
+<title>Haripur Search - Samiullah</title>
 <style>
-body { text-align:center; font-family:sans-serif; padding-top:100px; background:white; }
-h1 { font-size:50px; }
-h1 span { color:#4285F4; }
-h1 b { color:#EA4335; }
-input { width:85%; max-width:500px; padding:15px; border-radius:25px; border:1px solid #ddd; font-size:16px; outline:none; }
-button { margin-top:20px; padding:12px 25px; border:none; border-radius:20px; background:#4285F4; color:white; font-size:16px; }
-p { color:grey; margin-top:30px; }
+body{font-family:sans-serif;background:#f8f9fa;margin:0;padding:20px;text-align:center}
+h1{font-size:42px} h1 span{color:#4285F4} h1 b{color:#EA4335}
+input{width:90%;max-width:500px;padding:15px;border-radius:25px;border:1px solid #ddd;font-size:16px;outline:none}
+button{margin-top:15px;padding:12px 25px;border:none;border-radius:20px;background:#4285F4;color:white;font-size:16px}
+.card{background:white;text-align:left;max-width:600px;margin:15px auto;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ddd}
+.card h3{margin:0;color:#1a0dab} .card p{color:#444;line-height:1.6}
+.topics{margin-top:20px} .topics span{background:white;border:1px solid #ddd;padding:8px 15px;border-radius:20px;display:inline-block;margin:5px;cursor:pointer}
+footer{color:grey;margin-top:30px}
 </style>
 </head>
 <body>
-<h1><span>S</span>a<b>m</b>i Search</h1>
-<input id="q" placeholder="Search anything...">
+<h1><span>H</span>aripur <b>Search</b></h1>
+<p>Haripur ke bare me kuch bhi search karo</p>
+<input id="q" placeholder="Jaise: University, Khanpur Dam, Haripur...">
 <br>
 <button onclick="search()">Search</button>
-<button onclick="lucky()">I'm Feeling Lucky</button>
-<p>Made by Samiullah - Haripur, Pakistan</p>
+<div class="topics">
+<span onclick="setQ('University of Haripur')">University</span>
+<span onclick="setQ('Khanpur Dam')">Khanpur Dam</span>
+<span onclick="setQ('Haripur History')">History</span>
+<span onclick="setQ('Haripur Food')">Food</span>
+<span onclick="setQ('Haripur Schools')">Schools</span>
+</div>
+<div id="results"></div>
+<footer>Made by Samiullah - Haripur, Pakistan</footer>
 
 <script>
+let data = [
+{title:"Haripur City - Introduction", text:"Haripur Khyber Pakhtunkhwa, Pakistan ka ek khubsurat sheher hai. Ye Hazara Division me hai. Ye Islamabad se sirf 65 KM door hai. Yahan ke log mehmaan-nawaz aur mehnati hain."},
+{title:"University of Haripur", text:"University of Haripur 2012 me bani. Ye Haripur ka sab se bara taleemi idara hai. Yahan BS Computer Science, Software Engineering, IT, English aur bohot se subjects parhaye jate hain. Hazaron students yahan parhte hain."},
+{title:"Khanpur Dam", text:"Khanpur Dam Haripur ke qareeb hai. Ye bohot mashhoor picnic point hai. Log yahan boating, swimming aur khana khane aate hain. Ye Islamabad aur Rawalpindi ko pani bhi deta hai."},
+{title:"Haripur History", text:"Haripur ka naam Raja Hari Singh ke naam par rakha gaya. Ye sheher 1822 me banaya gaya tha. Pehle ye Sikh hukumat ka hissa tha, phir British aaye."},
+{title:"Haripur Food - Mashhoor Khane", text:"Haripur me Chapli Kabab, Sajji, Karahi Gosht aur Daal Chawal bohot mashhoor hain. GT Road par bohot se mashhoor hotels hain jahan door door se log khane aate hain."},
+{title:"Haripur Schools & Colleges", text:"Haripur me Government Post Graduate College, Beaconhouse, The City School aur bohot se achhe schools hain. Yahan taleem ka level din ba din behtar ho raha hai."},
+{title:"Haripur Weather", text:"Haripur ka mausam garmiyon me garam aur sardiyon me thanda hota hai. Sardiyon me dhand (fog) bohot hoti hai. Barish July-August me zyada hoti hai."},
+{title:"Haripur Jobs & Business", text:"Haripur me Hattar Industrial Estate hai jahan bohot si factories hain. Logon ka kaam zyada tar business, farming aur government jobs hai. Ab log freelancing bhi seekh rahe hain."}
+];
+function setQ(t){ document.getElementById('q').value=t; search(); }
 function search(){
-  let q = document.getElementById('q').value;
-  if(q==""){ alert("Pehle kuch likho!"); return; }
-  window.location.href = "https://www.google.com/search?q=" + q;
+let q = document.getElementById('q').value.toLowerCase();
+let box = document.getElementById('results');
+box.innerHTML = "";
+if(q==""){ box.innerHTML="<p>Pehle kuch likho!</p>"; return; }
+let found = data.filter(d => (d.title+d.text).toLowerCase().includes(q));
+if(found.length==0){ box.innerHTML="<p>Is bare me abhi information nahi hai. Koshish karo: University, Khanpur, History, Food</p>"; return; }
+found.forEach(d=>{
+box.innerHTML += `<div class="card"><h3>${d.title}</h3><p>${d.text}</p></div>`;
+});
 }
-function lucky(){
-  let q = document.getElementById('q').value;
-  window.location.href = "https://www.google.com/search?q=" + q + "&btnI=1";
-}
+// Shuru me sab dikhao
+document.getElementById('results').innerHTML = data.map(d=>`<div class="card"><h3>${d.title}</h3><p>${d.text}</p></div>`).join('');
 </script>
 </body>
 </html>
